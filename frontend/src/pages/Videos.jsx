@@ -227,7 +227,7 @@ const Videos = () => {
                 {/* Video Info */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
-                    <Badge className="bg-purple-100 text-purple-700">
+                    <Badge className="bg-gradient-to-r from-blue-100 to-teal-100 text-blue-700 border-0">
                       {selectedVideo.category}
                     </Badge>
                     <Badge variant="outline">
@@ -245,7 +245,7 @@ const Videos = () => {
                     <ul className="space-y-2">
                       {selectedVideo.learningObjectives.map((objective, index) => (
                         <li key={index} className="flex items-start">
-                          <div className="w-2 h-2 bg-teal-500 rounded-full mt-2 mr-3 flex-shrink-0" />
+                          <div className="w-2 h-2 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full mt-2 mr-3 flex-shrink-0" />
                           <span className="text-gray-700">{objective}</span>
                         </li>
                       ))}
@@ -261,7 +261,7 @@ const Videos = () => {
                   
                   <div className="flex flex-wrap gap-2">
                     {selectedVideo.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
+                      <Badge key={tag} className="text-xs bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-700 border-0">
                         #{tag}
                       </Badge>
                     ))}
