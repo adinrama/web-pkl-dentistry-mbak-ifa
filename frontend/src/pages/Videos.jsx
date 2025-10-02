@@ -89,8 +89,8 @@ const Videos = () => {
                   onClick={() => setSelectedCategory(category.name)}
                   className={`rounded-full transition-all duration-300 ${
                     selectedCategory === category.name 
-                      ? 'bg-gradient-to-r from-teal-500 to-purple-500 text-white'
-                      : 'text-gray-600 border-gray-300 hover:border-teal-500 hover:text-teal-600'
+                      ? 'bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 text-white shadow-lg'
+                      : 'text-gray-600 border-gray-300 hover:border-orange-500 hover:text-orange-600'
                   }`}
                 >
                   <Filter className="w-4 h-4 mr-2" />
@@ -117,7 +117,7 @@ const Videos = () => {
                   setSearchTerm('');
                   setSelectedCategory('Semua');
                 }}
-                className="bg-gradient-to-r from-teal-500 to-purple-500 text-white rounded-full"
+                className="bg-gradient-to-r from-blue-500 via-teal-500 to-green-500 text-white rounded-full shadow-lg"
               >
                 Reset Filter
               </Button>
