@@ -173,7 +173,7 @@ const Videos = () => {
                     
                     <div className="flex flex-wrap gap-1 mb-4">
                       {video.tags.slice(0, 3).map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-xs px-2 py-1 bg-gray-100 text-gray-600">
+                        <Badge key={tag} className="text-xs bg-gradient-to-r from-yellow-100 to-orange-100 text-orange-700 border-0">
                           #{tag}
                         </Badge>
                       ))}
@@ -187,7 +187,7 @@ const Videos = () => {
                       <Button 
                         size="sm" 
                         onClick={() => openVideoModal(video)}
-                        className="bg-gradient-to-r from-teal-500 to-purple-500 text-white rounded-full hover:from-teal-600 hover:to-purple-600 transition-all duration-300"
+                        className="bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-lg hover:shadow-xl"
                       >
                         <Play className="w-4 h-4 mr-1" />
                         Tonton
