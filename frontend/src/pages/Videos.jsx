@@ -51,14 +51,14 @@ const Videos = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 via-teal-50 via-purple-50 via-pink-50 to-blue-50">
       {/* Header Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Video Edukasi
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-purple-600"> Kesehatan Gigi</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600"> Kesehatan Gigi</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Koleksi lengkap video pembelajaran interaktif untuk memahami kesehatan gigi keluarga. 
