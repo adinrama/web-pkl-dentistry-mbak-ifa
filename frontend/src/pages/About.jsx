@@ -41,17 +41,23 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-yellow-50 via-orange-50 via-teal-50 via-blue-50 via-purple-50 to-pink-50 relative overflow-hidden">
+      {/* Floating background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 right-20 w-20 h-20 bg-gradient-to-r from-green-200 to-teal-200 rounded-full opacity-30 animate-pulse"></div>
+        <div className="absolute top-60 left-20 w-16 h-16 bg-gradient-to-r from-yellow-200 to-orange-200 rounded-full opacity-30 animate-bounce"></div>
+        <div className="absolute bottom-32 right-40 w-24 h-24 bg-gradient-to-r from-purple-200 to-pink-200 rounded-full opacity-30 animate-ping" style={{animationDelay: '1s'}}></div>
+      </div>
       {/* Header Section */}
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <div className="w-20 h-20 bg-gradient-to-r from-teal-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-gradient-to-r from-orange-500 via-pink-500 via-purple-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl animate-pulse">
               <Heart className="w-10 h-10 text-white" />
             </div>
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Tentang
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-purple-600"> EdukasiGigi</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-teal-500 via-purple-600 to-pink-600"> EdukasiGigi</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Platform edukasi kesehatan gigi yang dikembangkan khusus untuk membantu ibu dalam 
@@ -106,19 +112,19 @@ const About = () => {
                   keluarga Indonesia dengan kesehatan gigi dan mulut yang optimal.
                 </p>
                 <div className="grid grid-cols-2 gap-4 mt-6">
-                  <div className="text-center p-4 bg-teal-50 rounded-lg">
-                    <div className="text-2xl font-bold text-teal-600">1,500+</div>
-                    <div className="text-sm text-teal-700">Keluarga Teredukasi</div>
+                  <div className="text-center p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg shadow-lg">
+                    <div className="text-2xl font-bold text-orange-600">1,500+</div>
+                    <div className="text-sm text-orange-700">Keluarga Teredukasi</div>
                   </div>
-                  <div className="text-center p-4 bg-purple-50 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600">50+</div>
-                    <div className="text-sm text-purple-700">Video Pembelajaran</div>
+                  <div className="text-center p-4 bg-gradient-to-r from-teal-50 to-blue-50 rounded-lg shadow-lg">
+                    <div className="text-2xl font-bold text-teal-600">50+</div>
+                    <div className="text-sm text-teal-700">Video Pembelajaran</div>
                   </div>
-                  <div className="text-center p-4 bg-pink-50 rounded-lg">
+                  <div className="text-center p-4 bg-gradient-to-r from-pink-50 to-purple-50 rounded-lg shadow-lg">
                     <div className="text-2xl font-bold text-pink-600">4.9/5</div>
                     <div className="text-sm text-pink-700">Rating Pengguna</div>
                   </div>
-                  <div className="text-center p-4 bg-green-50 rounded-lg">
+                  <div className="text-center p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg shadow-lg">
                     <div className="text-2xl font-bold text-green-600">24/7</div>
                     <div className="text-sm text-green-700">Konsultasi Tersedia</div>
                   </div>
@@ -147,7 +153,7 @@ const About = () => {
               return (
                 <Card key={index} className="text-center bg-white shadow-lg border-0 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
                   <CardContent className="p-8">
-                    <div className="w-16 h-16 bg-gradient-to-r from-teal-400 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-yellow-400 via-orange-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
                       <Icon className="w-8 h-8 text-white" />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
@@ -161,7 +167,12 @@ const About = () => {
       </section>
 
       {/* Development Background */}
-      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+      <section className="py-16 bg-gradient-to-br from-blue-50 via-teal-50 via-green-50 to-yellow-50 relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-10 left-10 w-16 h-16 bg-gradient-to-r from-blue-200 to-teal-200 rounded-full opacity-40 animate-bounce"></div>
+          <div className="absolute bottom-20 right-20 w-20 h-20 bg-gradient-to-r from-green-200 to-yellow-200 rounded-full opacity-40 animate-pulse" style={{animationDelay: '1s'}}></div>
+        </div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -185,18 +196,18 @@ const About = () => {
                 </p>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                  <div className="p-6 bg-teal-50 rounded-lg">
-                    <h4 className="font-bold text-teal-800 mb-3">Identifikasi Masalah</h4>
-                    <ul className="space-y-2 text-teal-700 text-sm">
+                  <div className="p-6 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg shadow-lg">
+                    <h4 className="font-bold text-orange-800 mb-3">Identifikasi Masalah</h4>
+                    <ul className="space-y-2 text-orange-700 text-sm">
                       <li>• Kurangnya akses informasi kesehatan gigi yang mudah dipahami</li>
                       <li>• Keterbatasan waktu konsultasi dengan dokter</li>
                       <li>• Perlunya edukasi preventif untuk ibu dan anak</li>
                     </ul>
                   </div>
                   
-                  <div className="p-6 bg-purple-50 rounded-lg">
-                    <h4 className="font-bold text-purple-800 mb-3">Solusi yang Ditawarkan</h4>
-                    <ul className="space-y-2 text-purple-700 text-sm">
+                  <div className="p-6 bg-gradient-to-r from-teal-50 to-blue-50 rounded-lg shadow-lg">
+                    <h4 className="font-bold text-teal-800 mb-3">Solusi yang Ditawarkan</h4>
+                    <ul className="space-y-2 text-teal-700 text-sm">
                       <li>• Platform edukasi digital yang responsive</li>
                       <li>• Video pembelajaran dengan animasi menarik</li>
                       <li>• Akses konsultasi yang mudah dan terjangkau</li>
