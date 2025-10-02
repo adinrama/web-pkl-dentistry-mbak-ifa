@@ -25,14 +25,21 @@ const Doctor = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 via-green-50 via-teal-50 via-blue-50 via-purple-50 to-pink-50 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 right-10 w-24 h-24 bg-gradient-to-r from-orange-200 to-yellow-200 rounded-full opacity-30 animate-pulse"></div>
+        <div className="absolute top-60 left-20 w-16 h-16 bg-gradient-to-r from-green-200 to-teal-200 rounded-full opacity-30 animate-bounce"></div>
+        <div className="absolute bottom-40 right-32 w-20 h-20 bg-gradient-to-r from-blue-200 to-purple-200 rounded-full opacity-30 animate-ping" style={{animationDelay: '1s'}}></div>
+        <div className="absolute top-32 left-40 w-12 h-12 bg-gradient-to-r from-pink-200 to-purple-200 rounded-full opacity-30 animate-bounce" style={{animationDelay: '2s'}}></div>
+      </div>
       {/* Header Section */}
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Konsultasi dengan
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-purple-600"> Dokter Spesialis</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-teal-500 via-purple-500 to-pink-600"> Dokter Spesialis</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Dapatkan konsultasi profesional dari dokter spesialis kedokteran gigi anak yang berpengalaman. 
@@ -49,7 +56,7 @@ const Doctor = () => {
             {/* Doctor Info Card */}
             <div className="lg:col-span-2">
               <Card className="bg-white shadow-xl border-0 overflow-hidden">
-                <div className="bg-gradient-to-r from-teal-500 to-purple-500 h-32"></div>
+                <div className="bg-gradient-to-r from-orange-400 via-pink-400 via-purple-500 to-blue-500 h-32"></div>
                 <CardContent className="relative p-8">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-6 sm:space-y-0 sm:space-x-6">
                     <div className="relative">
@@ -67,7 +74,7 @@ const Doctor = () => {
                       <h2 className="text-3xl font-bold text-gray-900 mb-2">
                         {doctorProfile.name}
                       </h2>
-                      <Badge className="mb-4 bg-purple-100 text-purple-700 text-lg px-4 py-2">
+                      <Badge className="mb-4 bg-gradient-to-r from-teal-100 to-blue-100 text-teal-700 text-lg px-4 py-2 border-0 shadow-lg">
                         {doctorProfile.specialization}
                       </Badge>
                       
@@ -94,7 +101,7 @@ const Doctor = () => {
                         <Button 
                           onClick={handleWhatsAppConsultation}
                           size="lg"
-                          className="bg-green-500 hover:bg-green-600 text-white rounded-full px-6 py-3 transition-all duration-300 transform hover:scale-105"
+                          className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white rounded-full px-6 py-3 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                         >
                           <MessageCircle className="w-5 h-5 mr-2" />
                           Konsultasi WhatsApp
@@ -103,7 +110,7 @@ const Doctor = () => {
                           onClick={handleEmailContact}
                           variant="outline"
                           size="lg"
-                          className="border-2 border-teal-500 text-teal-600 hover:bg-teal-500 hover:text-white rounded-full px-6 py-3 transition-all duration-300"
+                          className="border-2 border-orange-500 text-orange-600 hover:bg-gradient-to-r hover:from-orange-500 hover:to-pink-500 hover:text-white rounded-full px-6 py-3 transition-all duration-300 shadow-lg hover:shadow-xl"
                         >
                           <Mail className="w-5 h-5 mr-2" />
                           Email Konsultasi
@@ -126,15 +133,15 @@ const Doctor = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 bg-teal-50 rounded-lg">
-                    <p className="font-semibold text-teal-800 mb-1">Hari Kerja</p>
-                    <p className="text-teal-700">{doctorProfile.schedule.weekdays}</p>
+                  <div className="p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg shadow-lg">
+                    <p className="font-semibold text-orange-800 mb-1">Hari Kerja</p>
+                    <p className="text-orange-700">{doctorProfile.schedule.weekdays}</p>
                   </div>
-                  <div className="p-4 bg-purple-50 rounded-lg">
+                  <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg shadow-lg">
                     <p className="font-semibold text-purple-800 mb-1">Akhir Pekan</p>
                     <p className="text-purple-700">{doctorProfile.schedule.weekend}</p>
                   </div>
-                  <div className="p-4 bg-green-50 rounded-lg">
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg shadow-lg">
                     <p className="font-semibold text-green-800 mb-1">WhatsApp</p>
                     <p className="text-green-700">{doctorProfile.schedule.consultation}</p>
                   </div>
@@ -230,7 +237,12 @@ const Doctor = () => {
       </section>
 
       {/* Consultation Types */}
-      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+      <section className="py-16 bg-gradient-to-br from-yellow-50 via-orange-50 via-pink-50 to-purple-50 relative overflow-hidden">
+        {/* Floating decorative elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-16 left-16 w-14 h-14 bg-gradient-to-r from-yellow-200 to-orange-200 rounded-full opacity-40 animate-bounce"></div>
+          <div className="absolute bottom-20 right-20 w-18 h-18 bg-gradient-to-r from-pink-200 to-purple-200 rounded-full opacity-40 animate-pulse" style={{animationDelay: '1s'}}></div>
+        </div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -247,21 +259,21 @@ const Doctor = () => {
                 title: "Konsultasi Umum",
                 description: "Tanya jawab seputar kesehatan gigi dan mulut dasar",
                 icon: MessageCircle,
-                color: "from-green-400 to-green-500",
+                color: "from-green-400 via-teal-400 to-blue-500",
                 features: ["Gratis melalui WhatsApp", "Respons dalam 24 jam", "Saran perawatan dasar"]
               },
               {
                 title: "Konsultasi Anak",
                 description: "Spesialisasi masalah gigi dan mulut pada anak-anak",
                 icon: Star,
-                color: "from-purple-400 to-purple-500",
+                color: "from-orange-400 via-pink-400 to-purple-500",
                 features: ["Konsultasi khusus anak", "Tips perawatan gigi bayi", "Panduan untuk orang tua"]
               },
               {
                 title: "Konsultasi Mendalam",
                 description: "Analisis kasus kompleks dengan rekomendasi lengkap",
                 icon: Award,
-                color: "from-pink-400 to-pink-500",
+                color: "from-yellow-400 via-orange-400 to-red-500",
                 features: ["Analisis kasus detail", "Rekomendasi treatment", "Follow-up konsultasi"]
               }
             ].map((service, index) => {
@@ -277,7 +289,7 @@ const Doctor = () => {
                     <ul className="space-y-2 text-sm text-gray-700">
                       {service.features.map((feature, idx) => (
                         <li key={idx} className="flex items-center justify-center">
-                          <div className="w-2 h-2 bg-teal-500 rounded-full mr-2" />
+                          <div className="w-2 h-2 bg-gradient-to-r from-orange-500 to-pink-500 rounded-full mr-2" />
                           {feature}
                         </li>
                       ))}
@@ -305,7 +317,12 @@ const Doctor = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-teal-600 to-purple-600">
+      <section className="py-20 bg-gradient-to-r from-green-500 via-teal-600 via-blue-600 to-purple-600 relative overflow-hidden">
+        {/* Animated background shapes */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-10 left-20 w-32 h-32 bg-white/10 rounded-full animate-pulse"></div>
+          <div className="absolute bottom-20 right-20 w-24 h-24 bg-white/10 rounded-full animate-bounce" style={{animationDelay: '1s'}}></div>
+        </div>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
             Siap Berkonsultasi?
