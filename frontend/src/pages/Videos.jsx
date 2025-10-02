@@ -137,7 +137,7 @@ const Videos = () => {
                         <Play className="w-8 h-8 text-white ml-1" />
                       </div>
                     </div>
-                    <Badge className="absolute top-3 left-3 bg-black/50 text-white border-0">
+                    <Badge className="absolute top-3 left-3 bg-gradient-to-r from-orange-500 to-pink-500 text-white border-0 shadow-lg">
                       <Clock className="w-3 h-3 mr-1" />
                       {video.duration}
                     </Badge>
@@ -161,7 +161,7 @@ const Videos = () => {
                   </div>
                   
                   <CardContent className="p-6">
-                    <Badge variant="outline" className="mb-3 text-purple-600 border-purple-200 bg-purple-50">
+                    <Badge className="mb-3 bg-gradient-to-r from-blue-100 to-teal-100 text-blue-700 border-0">
                       {video.category}
                     </Badge>
                     <h3 className="font-bold text-lg text-gray-900 mb-3 group-hover:text-teal-600 transition-colors line-clamp-2">
