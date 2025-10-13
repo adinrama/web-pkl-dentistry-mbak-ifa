@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Heart, User } from 'lucide-react';
-import { Button } from './ui/button';
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, MessageSquare } from "lucide-react";
+import { Button } from "./ui/button";
+import SweetTooth from "../assets/images/sweet_tooth1.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   const navigation = [
-    { name: 'Beranda', href: '/' },
-    { name: 'Video Edukasi', href: '/videos' },
-    { name: 'Kuis', href: '/quiz' },
-    { name: 'Konsultasi', href: '/doctor' },
-    { name: 'Tentang', href: '/about' }
+    { name: "Beranda", href: "/" },
+    { name: "Video Edukasi", href: "/videos" },
+    { name: "Kuis", href: "/quiz" },
+    // { name: "Konsultasi Online", href: "/chatbot" },
+    { name: "Tentang", href: "/about" },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -24,11 +25,13 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-r from-teal-400 to-teal-500 rounded-full flex items-center justify-center">
-              <Heart className="w-6 h-6 text-white" />
+              <img src={SweetTooth} alt="Logo SweetTooth" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-gray-800">EdukasiGigi</h1>
-              <p className="text-xs text-gray-500">Kesehatan Gigi untuk Keluarga</p>
+              <h1 className="text-xl font-bold text-gray-800">SweetTooth</h1>
+              <p className="text-xs text-gray-500">
+                Kesehatan Gigi untuk Keluarga
+              </p>
             </div>
           </Link>
 
@@ -40,8 +43,8 @@ const Header = () => {
                 to={item.href}
                 className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                   isActive(item.href)
-                    ? 'text-teal-600 border-b-2 border-teal-600'
-                    : 'text-gray-700 hover:text-teal-600 hover:border-b-2 hover:border-teal-300'
+                    ? "text-teal-600 border-b-2 border-teal-600"
+                    : "text-gray-700 hover:text-teal-600 hover:border-b-2 hover:border-teal-300"
                 }`}
               >
                 {item.name}
@@ -51,10 +54,12 @@ const Header = () => {
 
           {/* Desktop CTA Button */}
           <div className="hidden md:block">
-            <Button className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
-              <User className="w-4 h-4 mr-2" />
-              Konsultasi Gratis
-            </Button>
+            <a href="/chatbot">
+              <Button className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
+                <MessageSquare className="w-4 h-4 mr-2" />
+                Konsultasi Gratis
+              </Button>
+            </a>
           </div>
 
           {/* Mobile menu button */}
@@ -85,8 +90,8 @@ const Header = () => {
                 to={item.href}
                 className={`block px-3 py-2 text-base font-medium rounded-md transition-colors duration-200 ${
                   isActive(item.href)
-                    ? 'text-teal-600 bg-teal-50'
-                    : 'text-gray-700 hover:text-teal-600 hover:bg-gray-50'
+                    ? "text-teal-600 bg-teal-50"
+                    : "text-gray-700 hover:text-teal-600 hover:bg-gray-50"
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
@@ -94,10 +99,12 @@ const Header = () => {
               </Link>
             ))}
             <div className="pt-4 pb-2">
-              <Button className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white rounded-full transition-all duration-300">
-                <User className="w-4 h-4 mr-2" />
-                Konsultasi Gratis
-              </Button>
+              <a href="/chatbot">
+                <Button className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white rounded-full transition-all duration-300">
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Konsultasi Gratis
+                </Button>
+              </a>
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Videos from "./pages/Videos";
 import Quiz from "./pages/Quiz";
-import Doctor from "./pages/Doctor";
+import Consultation from "./pages/Consultation";
 import About from "./pages/About";
 import { Toaster } from "./components/ui/toaster";
 
@@ -20,7 +20,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/videos" element={<Videos />} />
             <Route path="/quiz" element={<Quiz />} />
-            <Route path="/doctor" element={<Doctor />} />
+            <Route path="/chatbot" element={<Consultation />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </main>
